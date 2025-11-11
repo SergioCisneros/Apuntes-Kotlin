@@ -1,1 +1,198 @@
-dsdks
+//Apuntes de Kotlin 11/11/2025
+//Ejercicios
+// 1.Una función que haga el factorial de un número y lo muestre.
+// 1.1 When y for
+fun calcularFactorial(num: Int): Int?{
+  when{
+    n < 0 ->{
+      println("No existe el factorial para negativos)
+      return null
+    }
+    n == 0 || n == 1 -> {
+      return 1
+    }
+    n > 1 -> {
+      val resultado =  1
+      for(i in 2..n){
+        resultado = resultado * i
+      }
+      return resultado
+    }
+  }
+}
+fun factorial(n:Int): Int?{
+        when{
+            n < 0 ->{
+                println("No hay fac nega")
+                return null
+            }
+            n == 0 || n == 1 -> {
+                return 1
+            }
+            n > 1 -> {
+                var resultado = 1
+                for(i in 2..n){
+                    resultado = resultado * i
+                }
+                return resultado
+            }
+        }
+        return null
+    }
+
+//1.2 while
+fun calcularFactorialWhile(n: Int) {
+    when {
+      n < 0 -> {
+        println("Error: El factorial no está definido para números negativos.")
+      }
+      n == 0 || n == 1 -> {
+        println("El factorial de $n es: 1")
+      }
+      n > 1 -> {
+        var resultado: Long = 1
+        var numeroActual = n 
+        while (numeroActual > 1) {
+          resultado *= numeroActual 
+          numeroActual--           
+        }
+        println("El factorial de $n es: $resultado")
+      }
+    }
+}
+//1.3 if else
+fun calcularFactorialConIf(n: Int) {
+    if (n < 0) {
+        println("Error: El factorial no está definido para números negativos.")
+    } else if (n == 0 || n == 1) {
+        println("El factorial de $n es: 1")
+    } else {
+        var resultado: Long = 1 
+        for (i in 2..n) {
+            resultado *= i 
+        }
+        println("El factorial de $n es: $resultado")
+    }
+}
+//2.1 fibo for
+fun fibonacciConFor(n: Int) {
+    if (n <= 0) {
+        println("Debe ser positivo.")
+    } else if (n == 1) {
+        print("0")
+    } else {
+        var a: Int = 0
+        var b: Int = 1
+        print(a) 
+
+        // for para los siguientes n - 1 valores
+        for (i in 2..n) {
+            print("-$b")
+            val siguiente = a + b
+            a = b
+            b = siguiente
+        }
+    }
+}
+//2.2 fibo while
+fun fibonacciConWhile(n: Int) {
+    if (n <= 0) {
+        println("Por favor, ingrese un número positivo.")
+    } else if (n == 1) {
+        print("0")
+    } else {
+        var a: Long = 0
+        var b: Long = 1
+        print(a)         
+        var i = 2
+        while (i <= n) {
+            print("-$b")
+            val siguiente = a + b
+            a = b
+            b = siguiente
+            i++ 
+        }
+    }
+}
+//2.3 fibo when
+fun fibonacciConWhen(n: Int) {
+    when {
+        n <= 0 -> {
+            println("Por favor, ingrese un número positivo.")
+        }
+        n == 1 -> {
+            print("0")
+        }
+        n > 1 -> { 
+            var a: Long = 0
+            var b: Long = 1
+            print(a) 
+            for (i in 2..n) {
+                print("-$b")
+                val siguiente = a + b
+                a = b
+                b = siguiente
+            }
+        }
+    }
+}
+//2.4
+fun fibonacciConWhenYWhile(n: Int) {
+    when {
+        n <= 0 -> {
+            println("Por favor, ingrese un número positivo.")
+        }
+        n == 1 -> {
+            print("0")
+        }
+        n > 1 -> {
+            var a: Long = 0
+            var b: Long = 1
+            print(a)
+            var i = 2
+            while (i <= n) {
+                print("-$b")
+                val siguiente = a + b
+                a = b
+                b = siguiente
+                i++ 
+            }
+        }
+    }
+}
+
+//Extenciones
+fun Estudiante.nombreCompleto(): String {
+    return "Hola  $primerNombre, su apellido es $apellidoPaterno"
+}
+
+
+
+
+//Main
+//1.1
+val factorial = calcularFactorial(5)
+//1.2
+val factorial = calcularFactorialWhile(6)
+//1.3
+val factorial = calcularFactorialelse(3)
+//2.1
+val fibo = fibonacciConFor(7) // 0-1-1-2-3-5-8
+//2.2
+val fibo = fibonacciConWhile(7)
+//2.3
+val fibo = fibonacciConWhen(7)
+//2.4
+val fibo = fibonacciConWhenYWhile(7)
+//Extenciones
+val estudiante1 = Estudiante(
+        primerNombre = "Sergio",
+        segundoNombre = null,
+        apellidoPaterno = "Cisne",
+        apellidoMaterno = "Sala",
+        codigo = 54321,
+        edad = 20,
+        semestre = 5
+    )
+ val saludo = estudiante1.nombreCompleto()
+ println(saludo)
